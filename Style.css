@@ -1,0 +1,299 @@
+
+/* 1) Base tokens (design system) */
+:root{
+  /* brand */
+  --primary: #FF7F27;
+  --primary-600:#e67020;       /* hover */
+  --primary-700:#cf611c;       /* active */
+  /* neutrals */
+  --ink:#111213;
+  --muted:#666a70;
+  --line:#e8ecf1;
+  --bg:#ffffff;
+  --bg-soft:#f7f8fb;
+
+  /* radii + shadows */
+  --r-lg:16px; --r-md:12px; --r-sm:10px; --pill:999px;
+  --shadow-sm:0 6px 16px rgba(0,0,0,.06);
+  --shadow-md:0 12px 28px rgba(0,0,0,.08);
+  --shadow-amb:0 18px 42px rgba(255,127,39,.12);
+
+  /* motion */
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --t-fast:.18s var(--ease);
+  --t-med:.28s var(--ease);
+
+  /* fluid type */
+  --fs-100: clamp(0.92rem, .88rem + .3vw, 1rem);
+  --fs-200: clamp(1rem, .96rem + .45vw, 1.1rem);
+  --fs-300: clamp(1.05rem, 1rem + .6vw, 1.2rem);
+  --fs-400: clamp(1.2rem, 1.06rem + 1vw, 1.4rem);     /* lead */
+  --fs-h6:   clamp(0.9rem, .7rem + .9vw, 1.05rem);
+  --fs-h5:   clamp(1.1rem, .7rem + 1.3vw, 1.3rem);
+  --fs-h4:   clamp(1.3rem, .9rem + 1.8vw, 1.6rem);
+  --fs-h3:   clamp(1.6rem, 1.1rem + 2.2vw, 2rem);
+  --fs-h2:   clamp(2rem, 1.2rem + 3.4vw, 2.8rem);
+  --fs-h1:   clamp(2.4rem, 1.6rem + 4.2vw, 3.6rem);
+}
+
+/* 2) Typography + core reset */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
+
+::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 var(--fs-200)/1.65 "Inter", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary);text-decoration:none;transition:color var(--t-fast), opacity var(--t-fast)}
+a:hover{color:var(--primary-600)}
+:focus-visible{
+  outline:3px solid color-mix(in srgb, var(--primary), transparent 55%);
+  outline-offset:2px; border-radius:8px;
+}
+
+/* Containers (works even if Bootstrap classes exist) */
+.container{max-width:1140px;margin-inline:auto;padding-inline:24px}
+.container-fluid{width:100%;padding:0}
+
+/* 3) Sections and headings */
+.section{padding-block: clamp(56px, 8vw, 90px)}
+.section .section-heading{ text-align:center; margin-bottom: clamp(22px, 4vw, 36px) }
+.section .section-heading h2{
+  font-family:"Poppins", Inter, system-ui, sans-serif;
+  font-weight:700; font-size:var(--fs-h2); letter-spacing:.2px; margin:0 0 8px;
+}
+.section .section-heading h2 em{color:var(--primary); font-style:normal}
+.section .section-heading p{color:var(--muted); max-width:720px; margin:10px auto 0}
+.section .section-heading img{margin:14px auto 8px; opacity:.85}
+
+/* 4) Buttons (primary + text) */
+.main-button a,
+.main-button button,
+button.main-button,
+li.main-button > a{
+  display:inline-block; border:0; cursor:pointer;
+  font-family:"Poppins", Inter, system-ui, sans-serif; font-weight:600;
+  font-size:var(--fs-200);
+  padding:14px 22px; border-radius:var(--pill);
+  background:var(--primary); color:#fff !important;
+  box-shadow:0 10px 24px rgba(255,127,39,.35);
+  transition:transform var(--t-med), box-shadow var(--t-med), background var(--t-fast);
+}
+.main-button a:hover,
+.main-button button:hover,
+button.main-button:hover,
+li.main-button > a:hover{
+  transform:translateY(-2px);
+  background:var(--primary-600);
+  box-shadow:0 14px 32px rgba(255,127,39,.45);
+}
+.main-button a:active{transform:translateY(0); background:var(--primary-700)}
+
+.text-button{
+  display:inline-flex; gap:8px; align-items:center; font-weight:600;
+}
+.text-button::after{
+  content:"→"; font-size:1.1em; transform:translateX(0); transition:transform var(--t-fast)
+}
+.text-button:hover::after{transform:translateX(3px)}
+
+/* 5) Header / Navigation (sticky, glassy) */
+.header-area{
+  position:fixed; inset:0 0 auto 0; z-index:1000;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid rgba(15,16,18,.05);
+  transition:box-shadow var(--t-fast), background var(--t-fast);
+}
+.header-area.scrolled{box-shadow:var(--shadow-sm)} /* add with small JS on scroll */
+
+.main-nav{
+  display:flex; align-items:center; justify-content:space-between; min-height:76px;
+}
+.main-nav .logo img{display:block}
+.main-nav .nav{
+  list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:8px;
+}
+.main-nav .nav > li > a{
+  display:block; padding:10px 14px; border-radius:var(--pill);
+  color:var(--ink); font-weight:600; font-size:var(--fs-100);
+  transition:background var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+.main-nav .nav > li > a:hover{background:var(--bg-soft)}
+.main-nav .nav > li > a.active{background:var(--primary); color:#fff}
+.main-nav .nav > li.main-button > a{padding:10px 18px}
+
+/* mobile trigger */
+.menu-trigger{display:none; user-select:none; cursor:pointer; padding:10px 14px; border-radius:var(--pill); border:1px solid var(--line)}
+.menu-trigger span{font-weight:600; color:var(--ink)}
+
+/* mobile menu behaviour (.main-nav.open toggled by JS) */
+@media (max-width: 992px){
+  .menu-trigger{display:inline-block}
+  .main-nav .nav{
+    position:fixed; top:76px; left:0; right:0;
+    background:#fff; border-top:1px solid var(--line);
+    flex-direction:column; gap:0; max-height:0; overflow:hidden;
+    box-shadow:var(--shadow-md); transition:max-height var(--t-med);
+  }
+  .main-nav.open .nav{max-height:70vh}
+  .main-nav .nav li{width:100%; text-align:center; border-bottom:1px solid var(--line)}
+  .main-nav .nav li:last-child{border-bottom:none}
+}
+
+/* 6) Hero / Main Banner (video + soft vignette) */
+.main-banner{position:relative; height:88vh; min-height:540px; margin-top:76px; overflow:hidden}
+#bg-video{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  filter:saturate(108%) contrast(105%);
+}
+.video-overlay{
+  position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding-inline:24px;
+  background:
+    radial-gradient(1100px 700px at 20% 15%, rgba(255,127,39,.35), transparent 60%),
+    linear-gradient(180deg, rgba(0,0,0,.48) 0%, rgba(0,0,0,.34) 55%, rgba(0,0,0,.54) 100%);
+}
+.caption h6{
+  margin:0 0 8px; color:#fff; opacity:.95; font-weight:600; font-size:var(--fs-h6); letter-spacing:.6px;
+}
+.caption h2{
+  margin:6px 0 22px; color:#fff;
+  font:700 var(--fs-h1)/1.08 "Poppins", Inter, system-ui, sans-serif;
+}
+.caption h2 em{color:var(--primary); font-style:normal; text-shadow:0 2px 10px rgba(0,0,0,.25)}
+@media (max-width:768px){
+  .main-banner{min-height:480px}
+}
+
+/* 7) Features / Booking cards */
+#features .features-items{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:18px}
+.feature-item{
+  display:flex; gap:18px; padding:18px;
+  background:#fff; border:1px solid var(--line); border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);
+  transition:transform var(--t-med), box-shadow var(--t-med), border-color var(--t-fast);
+}
+.feature-item:hover{
+  transform:translateY(-4px);
+  border-color:color-mix(in srgb, var(--primary), #ffffff 75%);
+  box-shadow:var(--shadow-amb);
+}
+.feature-item .left-icon img{width:56px;height:56px;object-fit:contain}
+.feature-item .right-content h4{
+  margin:4px 0 6px; font:600 var(--fs-h5)/1.2 "Poppins", Inter, system-ui, sans-serif;
+}
+.feature-item .right-content p{margin:0 0 10px; color:var(--muted)}
+
+/* 8) Call to Action */
+#call-to-action{
+  background:linear-gradient(180deg, #fff 0%, #fff 20%, var(--bg-soft) 20%, var(--bg-soft) 100%);
+}
+#call-to-action .cta-content{
+  text-align:center; background:#fff; border:1px solid var(--line);
+  border-radius:var(--r-lg); padding: clamp(22px, 3.2vw, 40px);
+  box-shadow:var(--shadow-md);
+}
+#call-to-action h2{
+  margin:0 0 10px; font:700 var(--fs-h3)/1.15 "Poppins", Inter, system-ui, sans-serif;
+}
+#call-to-action h2 em{color:var(--primary); font-style:normal}
+#call-to-action p{color:var(--muted); max-width:760px; margin:0 auto 18px; font-size:var(--fs-300)}
+
+/* 9) Destinations (tabs) */
+#Destination #tabs{display:flex; gap: clamp(16px, 3vw, 28px)}
+#Destination ul{list-style:none;margin:0;padding:0}
+#Destination ul li{
+  border:1px solid var(--line); border-radius:var(--r-md); margin:0 0 12px; background:#fff;
+  transition:transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast);
+}
+#Destination ul li:hover{transform:translateY(-2px); box-shadow:var(--shadow-sm)}
+#Destination ul li a{
+  display:flex; align-items:center; gap:10px; padding:12px 14px; color:var(--ink); font-weight:600; font-size:var(--fs-100)
+}
+#Destination ul li img{width:26px;height:26px;object-fit:contain}
+#Destination .main-rounded-button a{
+  display:block; text-align:center; padding:12px 16px; border-radius:var(--pill);
+  background:var(--primary); color:#fff; font-weight:600; box-shadow:0 10px 24px rgba(255,127,39,.35)
+}
+#Destination .tabs-content article{
+  border:1px solid var(--line); border-radius:var(--r-lg); padding: clamp(16px, 2.4vw, 22px);
+  background:#fff; box-shadow:var(--shadow-sm); display:none;
+}
+#Destination .tabs-content article:first-of-type{display:block}
+#Destination .tabs-content article:target{display:block}
+#Destination .tabs-content img{
+  width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:var(--r-lg)
+}
+#Destination .tabs-content h4{
+  margin:14px 0 8px; font:700 var(--fs-h4)/1.2 "Poppins", Inter, system-ui, sans-serif
+}
+#Destination .tabs-content p{color:var(--muted); font-size:var(--fs-200)}
+@media (max-width:992px){ #Destination #tabs{flex-direction:column} }
+
+
+/* 11) Team / Testimonials cards */
+#about .trainer-item{
+  background:#fff; border:1px solid var(--line); border-radius:var(--r-lg);
+  overflow:hidden; box-shadow:var(--shadow-sm);
+  transition:transform var(--t-med), box-shadow var(--t-med), border-color var(--t-fast);
+  height:100%;
+}
+#about .trainer-item:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-amb);
+  border-color:color-mix(in srgb, var(--primary), #fff 70%);
+}
+#about .image-thumb img{width:100vh; height: 350px; object-fit:cover}
+#about .down-content{padding:18px}
+#about .down-content span{display:inline-block; color:var(--primary); font-weight:600; margin-bottom:6px}
+#about .down-content h4{margin:0 0 8px; font:700 var(--fs-h5)/1.25 "Poppins", Inter, system-ui, sans-serif}
+#about .down-content p{color:var(--muted)}
+#about .social-icons{list-style:none; display:flex; gap:10px; padding:0; margin:12px 0 0}
+#about .social-icons a{
+  width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%;
+  color:var(--ink); transition:background var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t-fast)
+}
+
+/* 12) Contact / Map + Form */
+#contact-us #map iframe{display:block;width:100%;border:0; filter:grayscale(.04) contrast(106%)}
+#contact-us .contact-form{
+  background:#fff; border:1px solid var(--line); border-radius:var(--r-lg);
+  padding: clamp(18px, 3vw, 26px); box-shadow:var(--shadow-md)
+}
+#contact-us form input, #contact-us form textarea{
+  width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:#fff;
+  transition:border-color var(--t-fast), box-shadow var(--t-fast); font:inherit; color:var(--ink)
+}
+#contact-us form input::placeholder, #contact-us form textarea::placeholder{color:#9aa3ad}
+#contact-us form input:focus, #contact-us form textarea:focus{
+  border-color:color-mix(in srgb, var(--primary), #000 10%);
+  box-shadow:0 0 0 4px color-mix(in srgb, var(--primary), transparent 82%);
+  outline:0;
+}
+#form-submit.main-button{border:none; cursor:pointer}
+
+/* 13) Footer */
+footer{
+  padding-block:26px; background:#0f1012; color:#d7d9de; text-align:center; margin-top: clamp(24px, 6vw, 40px)
+}
+footer p{margin:0; font-size:var(--fs-100)}
+footer a{color:#fff; text-decoration:underline dotted}
+
+/* 14) Subtle quality-of-life extras */
+.emphasis{color:var(--primary)}
+.hide{display:none!important}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#fafafa}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary), #ffa463); border-radius:var(--pill)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--primary-600), #ff9a4f)}
+
+/* 15) Motion respect (reduce for sensitive users) */
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important}
+}
